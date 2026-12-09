@@ -1,0 +1,313 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "title": "案件一：血字的研究",
+      "subtitle": "劳瑞斯顿花园街的惨案",
+      "intro": "昨夜发生命案，死者倒在空屋内。墙上用鲜血写着“RACHE”。案发现场外有清晰的马车辙印。请推导出凶手的身份。\n\n(提示：单击文字可查看线索细节，拖拽文字进行逻辑组合)",
+      "background": "#2c1e16",
+      "items": [
+        {
+          "id": "body",
+          "text": "尸体",
+          "x": 150,
+          "y": 200,
+          "color": "#ff6b6b",
+          "draggable": true,
+          "desc": "死者面部扭曲，但身上没有明显的搏斗伤痕。"
+        },
+        {
+          "id": "tracks",
+          "text": "马车辙印",
+          "x": 150,
+          "y": 400,
+          "color": "#cd853f",
+          "draggable": true,
+          "desc": "辙印很深，说明是一辆重载的马车，且停在门外没有离开。"
+        },
+        {
+          "id": "blood",
+          "text": "血字:RACHE",
+          "x": 450,
+          "y": 150,
+          "color": "#ff0000",
+          "draggable": true,
+          "desc": "用血写成的德文，意为“复仇”。字迹工整，不是死者写的。"
+        },
+        {
+          "id": "ring",
+          "text": "遗留的戒指",
+          "x": 650,
+          "y": 350,
+          "color": "#ffd700",
+          "draggable": true,
+          "desc": "一枚女士婚戒，尺寸很小，戴不进死者的手指。"
+        },
+        {
+          "id": "murderer",
+          "text": "凶手是谁？",
+          "x": 400,
+          "y": 500,
+          "color": "#ffffff",
+          "draggable": false,
+          "desc": "你必须结合所有线索，推理出真凶。"
+        }
+      ],
+      "rules": [
+        {
+          "source": "tracks",
+          "target": "body",
+          "action": "spawn",
+          "spawn_id": "carriage",
+          "spawn_text": "马车夫",
+          "message": "结合辙印和尸体状况：凶手是乘马车来的，马车夫有重大嫌疑。"
+        },
+        {
+          "source": "blood",
+          "target": "ring",
+          "action": "spawn",
+          "spawn_id": "revenge",
+          "spawn_text": "情杀复仇",
+          "message": "血字“复仇”结合女士婚戒：这是一起因感情破裂引发的复仇惨案。"
+        },
+        {
+          "source": "马车夫",
+          "target": "情杀复仇",
+          "action": "spawn",
+          "spawn_id": "murderer_name",
+          "spawn_text": "侯波",
+          "message": "马车夫因为感情复仇，杀手名叫侯波！"
+        },
+        {
+          "source": "侯波",
+          "target": "murderer",
+          "action": "win",
+          "message": "干得漂亮！你完整还原了夏洛克的推理，凶手正是马车夫——杰弗逊·侯波！"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "案件二：斑点带子",
+      "subtitle": "斯托纳家族的诅咒",
+      "intro": "姐姐死前听到口哨声，看到带斑点的带子。房间通风口连通继父房间，床边有一条固定在地板上的带子，旁边还有一碟牛奶。这绝非诅咒，而是一场精心设计的谋杀。",
+      "background": "#1a2a3a",
+      "items": [
+        {
+          "id": "whistle",
+          "text": "口哨声",
+          "x": 150,
+          "y": 150,
+          "color": "#87ceeb",
+          "draggable": true,
+          "desc": "半夜听到的轻微口哨声，似乎是从隔壁传来的。"
+        },
+        {
+          "id": "vent",
+          "text": "通风口",
+          "x": 400,
+          "y": 150,
+          "color": "#a9a9a9",
+          "draggable": true,
+          "desc": "连通继父房间的通风口，非常隐蔽。"
+        },
+        {
+          "id": "bed",
+          "text": "床架",
+          "x": 650,
+          "y": 150,
+          "color": "#8b4513",
+          "draggable": true,
+          "desc": "床架被死死固定在地板上，床头有一条悬空的带子。"
+        },
+        {
+          "id": "milk",
+          "text": "牛奶碟",
+          "x": 200,
+          "y": 350,
+          "color": "#f5f5f5",
+          "draggable": true,
+          "desc": "放在桌上的一碟牛奶，继父平时从不喝牛奶。"
+        },
+        {
+          "id": "string",
+          "text": "斑点带子",
+          "x": 400,
+          "y": 400,
+          "color": "#9370db",
+          "draggable": true,
+          "desc": "姐姐死前看到的带子，一直悬挂在床头，一端连着通风口。"
+        },
+        {
+          "id": "truth",
+          "text": "真相是什么？",
+          "x": 600,
+          "y": 500,
+          "color": "#ffffff",
+          "draggable": false,
+          "desc": "揭穿继父谋杀继承人的恐怖手法。"
+        }
+      ],
+      "rules": [
+        {
+          "source": "whistle",
+          "target": "vent",
+          "action": "spawn",
+          "spawn_id": "snake",
+          "spawn_text": "毒蛇",
+          "message": "口哨声+通风口：继父在隔壁吹口哨，指挥毒蛇顺着通风口爬出来！"
+        },
+        {
+          "source": "bed",
+          "target": "string",
+          "action": "spawn",
+          "spawn_id": "snake_rope",
+          "spawn_text": "蛇梯",
+          "message": "床架+斑点带子：那条带子其实是毒蛇爬行的“梯子”，确保它能精准爬上床！"
+        },
+        {
+          "source": "milk",
+          "target": "snake_rope",
+          "action": "spawn",
+          "spawn_id": "trap",
+          "spawn_text": "致命陷阱",
+          "message": "牛奶碟+蛇梯：用牛奶引诱毒蛇，再通过带子爬上床咬死姐姐！"
+        },
+        {
+          "source": "毒蛇",
+          "target": "致命陷阱",
+          "action": "spawn",
+          "spawn_id": "plot",
+          "spawn_text": "继父的阴谋",
+          "message": "人证物证俱在，继父利用毒蛇谋杀的阴谋彻底败露！"
+        },
+        {
+          "source": "继父的阴谋",
+          "target": "truth",
+          "action": "win",
+          "message": "太精彩了！你完美破解了福尔摩斯中最经典的密室谋杀案！"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "案件三：四签名",
+      "subtitle": "阿格拉宝藏的诅咒",
+      "intro": "玛丽·摩斯坦每年都会收到一颗昂贵的珍珠。今年，她收到了一封匿名信，要求她去剧院见面。这背后牵扯到她失踪的父亲，以及一笔来自印度的巨额宝藏。案发现场留下了赤脚的脚印和木腿的痕迹。",
+      "background": "#2b2b2b",
+      "items": [
+        {
+          "id": "letter",
+          "text": "珍珠与信",
+          "x": 100,
+          "y": 100,
+          "color": "#f5f5dc",
+          "draggable": true,
+          "desc": "信里写着：“今夜七点，在莱西厄姆剧院外第三根柱子等我。” 附带着四颗大珍珠。"
+        },
+        {
+          "id": "signs",
+          "text": "四个签名",
+          "x": 350,
+          "y": 100,
+          "color": "#ffd700",
+          "draggable": true,
+          "desc": "一张破旧的纸条，背面写着四个名字：乔纳森·斯茂、马哈迈特·辛格、阿布杜尔·汗、多斯特·阿克巴。"
+        },
+        {
+          "id": "leg",
+          "text": "木腿",
+          "x": 600,
+          "y": 100,
+          "color": "#8b4513",
+          "draggable": true,
+          "desc": "凶手留下的痕迹，一条清晰的木腿印。此人行动不便，但极其危险。"
+        },
+        {
+          "id": "footprint",
+          "text": "赤脚小脚印",
+          "x": 100,
+          "y": 300,
+          "color": "#a0522d",
+          "draggable": true,
+          "desc": "案发现场发现的一串极小的赤脚脚印，踩在木腿脚印旁边，似乎是一个小个子的同伙。"
+        },
+        {
+          "id": "poison",
+          "text": "毒刺与吹管",
+          "x": 350,
+          "y": 300,
+          "color": "#32cd32",
+          "draggable": true,
+          "desc": "一种带有倒刺的毒箭，致死率极高。通常由安达曼群岛的土著使用。"
+        },
+        {
+          "id": "andaman",
+          "text": "安达曼群岛",
+          "x": 600,
+          "y": 300,
+          "color": "#00bfff",
+          "draggable": true,
+          "desc": "印度洋上的流放地，斯茂曾在那里服刑，并结识了当地的土著。"
+        },
+        {
+          "id": "truth",
+          "text": "宝藏与真凶？",
+          "x": 400,
+          "y": 500,
+          "color": "#ffffff",
+          "draggable": false,
+          "desc": "揭开四签名背后的真相。"
+        }
+      ],
+      "rules": [
+        {
+          "source": "letter",
+          "target": "signs",
+          "action": "spawn",
+          "spawn_id": "treasure",
+          "spawn_text": "阿格拉宝藏",
+          "message": "珍珠和四个签名结合：这批珍珠只是九牛一毛，背后是整箱的阿格拉宝藏！"
+        },
+        {
+          "source": "leg",
+          "target": "footprint",
+          "action": "spawn",
+          "spawn_id": "pair",
+          "spawn_text": "斯茂与汤加",
+          "message": "木腿和赤脚印：独腿的斯茂，带着他的安达曼土著同伙——小黑人汤加！"
+        },
+        {
+          "source": "poison",
+          "target": "andaman",
+          "action": "spawn",
+          "spawn_id": "dart",
+          "spawn_text": "致命吹箭",
+          "message": "安达曼群岛的毒箭：汤加是使用这种毒箭的专家，他们打算杀人灭口！"
+        },
+        {
+          "source": "斯茂与汤加",
+          "target": "致命吹箭",
+          "action": "spawn",
+          "spawn_id": "plot",
+          "spawn_text": "复仇计划",
+          "message": "斯茂策划了多年的越狱，就是为了用毒箭复仇并夺回属于他的宝藏！"
+        },
+        {
+          "source": "阿格拉宝藏",
+          "target": "复仇计划",
+          "action": "spawn",
+          "spawn_id": "final",
+          "spawn_text": "四签名真相",
+          "message": "斯茂与土著同伙越狱复仇，用毒箭杀人夺宝。这起谋杀案彻底告破！"
+        },
+        {
+          "source": "四签名真相",
+          "target": "truth",
+          "action": "win",
+          "message": "不可思议！你串联了所有的线索，完美破解了《四签名》的宝藏之谜！"
+        }
+      ]
+    }
+  ]
+}
